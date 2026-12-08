@@ -54,14 +54,12 @@ const pushBoldSegment = (runs: TextRun[], part: string): boolean => {
 };
 
 const pushItalicSegment = (runs: TextRun[], part: string): boolean => {
-  if (
-    !(
-      part.startsWith("*") &&
-      part.endsWith("*") &&
-      part.length >= 2 &&
-      !part.startsWith("**")
-    )
-  ) {
+  if (!(
+    part.startsWith("*") &&
+    part.endsWith("*") &&
+    part.length >= 2 &&
+    !part.startsWith("**")
+  )) {
     return false;
   }
   runs.push(new TextRun({ italics: true, size: 22, text: part.slice(1, -1) }));
