@@ -1,0 +1,24 @@
+# Shared PR hygiene - see The-Resonance-Team/.github docs/ci/workflows.md
+# API-only under pull_request_target: this workflow never checks out PR code.
+name: PR hygiene
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: pr-hygiene-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
+
+jobs:
+  hygiene:
+    uses: The-Resonance-Team/.github/.github/workflows/pr-hygiene.yml@v1
+

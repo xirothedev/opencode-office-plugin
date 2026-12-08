@@ -13,6 +13,8 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
         - 'oven-sh/setup-bun@v2.2.0'
+    '.github/workflows/pr-hygiene.yml': []
+    '.github/workflows/secret-scan.yml': []
 dependencies:
     'actions/cache@v6.1.0':
         ref: 'v6.1.0'
