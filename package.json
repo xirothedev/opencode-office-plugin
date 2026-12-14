@@ -70,7 +70,7 @@
     "@types/node": "^26.6.6",
     "@types/xml2js": "^0.4.14",
     "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
+    "oxlint": "1.97.0",
     "tsc-alias": "^1.9.10",
     "turbo": "^2.11.10",
     "typescript": "^7.0.2",
