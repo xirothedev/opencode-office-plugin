@@ -52,7 +52,7 @@
   "dependencies": {
     "@firecrawl/anydoc": "^0.2.4",
     "@firecrawl/pdf-inspector": "^1.25.2",
-    "@opencode/plugin": "2.4.3",
+    "@opencode/plugin": "2.4.5",
     "@opencode/schema": "2.2.5",
     "diff": "^9.0.0",
     "docx": "^9.15.2",
