@@ -7,93 +7,39 @@ on:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 jobs:
-  lint:
+  check:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: oven-sh/setup-bun@v2.2.0
-      - uses: actions/cache@v6.1.0
         with:
-          path: .turbo/cache
-          key: turbo-lint-${{ runner.os }}-${{ github.ref }}
-          restore-keys: turbo-lint-${{ runner.os }}-
+          bun-version-file: package.json
       - run: bun install --frozen-lockfile
-      - run: bunx turbo run lint
+      - name: Install pandoc (PDF export tests)
+        run: sudo apt-get update && sudo apt-get install -y pandoc
+      - name: Run checks
+        run: bunx turbo run lint format:check typecheck test:coverage build --continue=dependencies-successful --summarize
         env:
           TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
           TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
-
-  typecheck:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: oven-sh/setup-bun@v2.2.0
-      - uses: actions/cache@v6.1.0
-        with:
-          path: .turbo/cache
-          key: turbo-typecheck-${{ runner.os }}-${{ github.ref }}
-          restore-keys: turbo-typecheck-${{ runner.os }}-
-      - run: bun install --frozen-lockfile
-      - run: bunx turbo run typecheck
-        env:
-          TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-          TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
-
-  format:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: oven-sh/setup-bun@v2.2.0
-      - uses: actions/cache@v6.1.0
-        with:
-          path: .turbo/cache
-          key: turbo-format-${{ runner.os }}-${{ github.ref }}
-          restore-keys: turbo-format-${{ runner.os }}-
-      - run: bun install --frozen-lockfile
-      - run: bunx turbo run format:check
-        env:
-          TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-          TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
-
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: oven-sh/setup-bun@v2.2.0
-      - uses: actions/cache@v6.1.0
-        with:
-          path: .turbo/cache
-          key: turbo-test-${{ runner.os }}-${{ github.ref }}
-          restore-keys: turbo-test-${{ runner.os }}-
-      - run: bun install --frozen-lockfile
-      - run: sudo apt-get update && sudo apt-get install -y pandoc
-      - run: bunx turbo run test:coverage
-        env:
-          TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-          TURBO_TEAM: ${{ vars.TURBO_TEAM }}
       - name: Upload coverage report
         uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
           name: coverage
           path: coverage/lcov.info
-
-  build:
-    needs: [lint, format, typecheck, test]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: oven-sh/setup-bun@v2.2.0
-      - uses: actions/cache@v6.1.0
+          if-no-files-found: ignore
+      - name: Upload turbo run summary
+        uses: actions/upload-artifact@v7.0.2
+        if: failure()
         with:
-          path: .turbo/cache
-          key: turbo-build-${{ runner.os }}-${{ github.ref }}
-          restore-keys: turbo-build-${{ runner.os }}-
-      - run: bun install --frozen-lockfile
-      - run: bunx turbo run build
-        env:
-          TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-          TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+          name: turbo-runs
+          path: .turbo/runs
+          if-no-files-found: ignore

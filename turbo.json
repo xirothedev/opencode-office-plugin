@@ -1,21 +1,45 @@
 {
-  "$schema": "https://turbo.build/schema.json",
+  "$schema": "https://turborepo.dev/schema.json",
   "cacheDir": ".turbo/cache",
   "remoteCache": {
     "enabled": true,
     "signature": false
   },
+  "globalPassThroughEnv": [
+    "FIRECRAWL_API_KEY",
+    "FIRECRAWL_API_URL",
+    "OFFICECLI_PDF_ENGINE"
+  ],
+  "futureFlags": {
+    "errorsOnlyShowHash": true
+  },
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "!**/*.md"],
       "outputs": ["dist/**"]
     },
-    "lint": {},
-    "format": {},
-    "format:check": {},
-    "typecheck": {},
-    "test": {},
+    "lint": {
+      "inputs": ["$TURBO_DEFAULT$", "!**/*.md"],
+      "outputs": []
+    },
+    "format": {
+      "cache": false
+    },
+    "format:check": {
+      "inputs": ["$TURBO_DEFAULT$", "!**/*.md"],
+      "outputs": []
+    },
+    "typecheck": {
+      "inputs": ["$TURBO_DEFAULT$", "!**/*.md"],
+      "outputs": []
+    },
+    "test": {
+      "inputs": ["$TURBO_DEFAULT$", "!**/*.md"],
+      "outputs": []
+    },
     "test:coverage": {
+      "inputs": ["$TURBO_DEFAULT$", "!**/*.md"],
       "outputs": ["coverage/**"]
     }
   }
