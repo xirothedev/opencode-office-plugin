@@ -16,7 +16,7 @@
     "README.md",
     "README.vi.md"
   ],
-  "packageManager": "bun@1.3.14",
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "build": "tsc && tsc-alias",
     "prepack": "bun run build",
@@ -29,6 +29,7 @@
     "format": "oxfmt --write src test scripts",
     "format:check": "oxfmt --check src test scripts",
     "check": "turbo run lint format:check typecheck test build",
+    "check:ci": "turbo run lint format:check typecheck test:coverage build --continue=dependencies-successful --summarize",
     "changeset": "changeset",
     "changeset:version": "changeset version",
     "release": "changeset publish"
