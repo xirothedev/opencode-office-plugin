@@ -5,9 +5,6 @@ coverage/
 *.log
 .DS_Store
 
-# Turborepo
-.turbo
-
 # Isolated Runtime (strict, local opencode2 + data)
 tests/isolated-workspace/.data/
 tests/isolated-workspace/.home/
