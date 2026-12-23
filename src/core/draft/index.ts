@@ -96,10 +96,24 @@ export const requireOwned = (
   sessionID: string,
   message: string
 ): void => {
-  const l = lock.getLock(getFilePathHash(filePath));
-  if (!l || l.sessionID !== sessionID) {
-    throw new DraftError(message);
+  const hash = getFilePathHash(filePath);
+  const l = lock.getLock(hash);
+  if (l && l.sessionID === sessionID) {
+    return;
   }
+  let hint: string;
+  if (l) {
+    hint = lock.isLockStale(hash)
+      ? ` (lock held by session ${l.sessionID}; it is stale — call lock-status then force-release, then create or clone)`
+      : ` (lock held by session ${l.sessionID}; that session must accept or undo, or wait for the lock to go stale)`;
+  } else if (exists(filePath, sessionID)) {
+    hint =
+      " (a draft exists but its lock is gone; call create or clone to reopen it before edit)";
+  } else {
+    hint =
+      " (no draft is open for this session: call create for a new or markdown draft, or clone for an existing document to preserve its Format; a draft only lives from create/clone until accept or undo, and edit never opens one)";
+  }
+  throw new DraftError(`${message}${hint}`);
 };
 
 export const requireDraftExists = (

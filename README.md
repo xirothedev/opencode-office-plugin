@@ -163,6 +163,11 @@ officecli(action="revert", filePath="/path/to/doc.docx", timestamp=1234567890)
 
 `revert` creates a draft from a Snapshot — call `accept` to write it.
 
+Two rules that cause most first-attempt failures:
+
+- **`edit` never opens a draft.** It only rewrites a draft that `create` or `clone` already opened in the same session, and it replaces the **whole** draft body with `content` (it is not a paragraph-level patch). Calling it with no draft open fails with `no active draft to edit`. For an existing document whose Format must survive, use `clone` + `substitute` instead of `create`/`edit`.
+- **`accept` ends the draft.** It writes the real file, records a Snapshot, and deletes the draft, so any later mutation needs a fresh `create` or `clone`.
+
 ### Review before overwrite
 
 On documents the agent did not create in the current session, content changes default to **suggestion comments** instead of direct edits:
