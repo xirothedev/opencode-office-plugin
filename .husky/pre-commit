@@ -2,13 +2,10 @@
 set -e
 export PATH="$HOME/.bun/bin:$HOME/.local/bin:$PATH"
 
-# Format staged files (all supported languages) and re-stage.
 bun fmt --staged --no-script
 
-# Lint staged JS/TS files and auto-fix.
 bun lint --staged --fix --no-script --allow-unsupported
 
-# Type-check staged TS files (+ their imports).
 STAGED_TS=$(git diff --cached --name-only --diff-filter=ACMR -- '*.ts' '*.tsx' '*.mts' '*.cts')
 if [ -n "$STAGED_TS" ]; then
   if [ -f "tsconfig.json" ] || [ -f "tsconfig.base.json" ] || ls */tsconfig.json packages/*/tsconfig.json apps/*/tsconfig.json >/dev/null 2>&1; then
@@ -16,7 +13,6 @@ if [ -n "$STAGED_TS" ]; then
   fi
 fi
 
-# Prisma: format staged schema files.
 STAGED_PRISMA=$(git diff --cached --name-only --diff-filter=ACMR -- '*.prisma')
 if [ -n "$STAGED_PRISMA" ]; then
   echo "$STAGED_PRISMA" | while IFS= read -r f; do
