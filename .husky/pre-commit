@@ -4,9 +4,17 @@ export PATH="$HOME/.bun/bin:$HOME/.local/bin:$PATH"
 bun fmt --staged --no-script
 bun lint --staged --fix --no-script --allow-unsupported
 STAGED_TS=$(git diff --cached --name-only --diff-filter=ACMR -- '*.ts' '*.tsx' '*.mts' '*.cts')
-[ -z "$STAGED_TS" ] || echo "$STAGED_TS" | xargs bun check --no-script
+if [ -n "$STAGED_TS" ]; then
+  if [ -f "tsconfig.json" ] || [ -f "tsconfig.base.json" ] || ls */tsconfig.json packages/*/tsconfig.json apps/*/tsconfig.json >/dev/null 2>&1; then
+    echo "$STAGED_TS" | tr '\n' '\0' | xargs -0 bun check --no-script
+  fi
+fi
 STAGED_PRISMA=$(git diff --cached --name-only --diff-filter=ACMR -- '*.prisma')
 if [ -n "$STAGED_PRISMA" ]; then
-  echo "$STAGED_PRISMA" | while IFS= read -r f; do [ -f "$f" ] && bunx prisma format --schema="$f"; done
-  echo "$STAGED_PRISMA" | while IFS= read -r f; do [ -f "$f" ] && git add -- "$f"; done
+  echo "$STAGED_PRISMA" | while IFS= read -r f; do
+    if [ -f "$f" ]; then
+      bunx prisma format --schema="$f"
+      git add -- "$f"
+    fi
+  done
 fi
