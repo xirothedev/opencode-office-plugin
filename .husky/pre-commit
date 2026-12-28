@@ -1,8 +1,11 @@
 #!/bin/sh
 set -e
 export PATH="$HOME/.bun/bin:$HOME/.local/bin:$PATH"
+STAGED=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$STAGED" ] && exit 0
 bun fmt --staged --no-script
 bun lint --staged --fix --no-script --allow-unsupported
+echo "$STAGED" | tr '\n' '\0' | xargs -0 git add -- 2>/dev/null || true
 STAGED_TS=$(git diff --cached --name-only --diff-filter=ACMR -- '*.ts' '*.tsx' '*.mts' '*.cts')
 if [ -n "$STAGED_TS" ]; then
   if [ -f "tsconfig.json" ] || [ -f "tsconfig.base.json" ] || ls */tsconfig.json packages/*/tsconfig.json apps/*/tsconfig.json >/dev/null 2>&1; then
