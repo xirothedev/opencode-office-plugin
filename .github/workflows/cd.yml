@@ -35,7 +35,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Create Version PR or publish
         id: changesets
-        uses: changesets/action@v2.1.2
+        uses: changesets/action@v2.2.0
         with:
           publish-script: bun run release
           # Single package: keep the repo's v<version> tag convention instead of

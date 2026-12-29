@@ -6,7 +6,7 @@ workflows:
     '.github/workflows/cd.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
-        - 'changesets/action@v2.1.2'
+        - 'changesets/action@v2.2.0'
         - 'oven-sh/setup-bun@v2.2.0'
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
@@ -14,7 +14,7 @@ workflows:
         - 'oven-sh/setup-bun@v2.2.0'
     '.github/workflows/codeql.yml':
         - 'actions/checkout@v7.0.1'
-        - 'github/codeql-action@v4.39.5'
+        - 'github/codeql-action@v4.39.7'
     '.github/workflows/pr-hygiene.yml': []
     '.github/workflows/secret-scan.yml': []
 dependencies:
@@ -33,14 +33,14 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'changesets/action@v2.1.2':
-        ref: 'v2.1.2'
-        commit: 'sha1-ae32849d5ba541f9ae29e40e22a623bc13562f51'
+    'changesets/action@v2.2.0':
+        ref: 'v2.2.0'
+        commit: 'sha1-8e7ff653316c02f4d48119ea3c54515d9625d65a'
         owner_id: 51163350
         repo_id: 202093906
-    'github/codeql-action@v4.39.5':
-        ref: 'v4.39.5'
-        commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
+    'github/codeql-action@v4.39.7':
+        ref: 'v4.39.7'
+        commit: 'sha1-536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
         owner_id: 9919
         repo_id: 259445878
     'oven-sh/setup-bun@v2.2.0':
